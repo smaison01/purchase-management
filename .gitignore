@@ -1,0 +1,30 @@
+# Maven 빌드 결과물 (재빌드로 생성 가능하므로 제외)
+target/
+*.jar
+*.war
+
+# IntelliJ IDEA 설정 파일 (개인 환경 설정이므로 제외)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse 설정
+.classpath
+.project
+.settings/
+
+# VS Code 설정
+.vscode/
+
+# OS 생성 파일
+.DS_Store
+Thumbs.db
+
+# 로그 파일
+*.log
+logs/
+
+# 환경변수 파일 (비밀번호, API 키 등 민감 정보)
+.env
+*.env

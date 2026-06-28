@@ -1,0 +1,66 @@
+# ============================================================
+# 애플리케이션 전체 설정 파일
+# Spring Boot는 이 파일을 자동으로 읽어 설정을 적용함
+# ============================================================
+
+spring:
+  application:
+    name: purchase-management   # 서비스 이름
+
+  # ──────────────────────────────────────────
+  # 데이터베이스 설정 (H2 인메모리 DB)
+  # Oracle 대신 H2를 사용: 별도 설치 없이 애플리케이션 안에서 DB가 동작함
+  # ──────────────────────────────────────────
+  datasource:
+    url: jdbc:h2:mem:purchasedb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=Oracle
+    # mem:purchasedb → 메모리에 'purchasedb'라는 이름의 DB 생성
+    # DB_CLOSE_DELAY=-1 → 앱 실행 중 DB가 닫히지 않도록 유지
+    # MODE=Oracle → Oracle 문법과 유사하게 동작 (향후 Oracle 전환 용이)
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    # DDL 자동 처리: create-drop = 앱 시작 시 테이블 생성, 종료 시 삭제
+    # create = 앱 시작 시 기존 테이블 삭제 후 재생성
+    # update = 변경분만 반영 (운영환경 권장)
+    hibernate:
+      ddl-auto: create-drop
+
+    # SQL 실행 로그를 콘솔에 출력 (개발 시 디버깅용)
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true                    # SQL을 보기 좋게 포맷
+        dialect: org.hibernate.dialect.H2Dialect  # H2 방언 사용
+
+    # 애플리케이션 시작 시 data.sql 파일의 초기 데이터를 자동으로 실행
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always   # 항상 data.sql 실행
+
+  # H2 콘솔 웹 UI 설정
+  # 브라우저에서 http://localhost:8080/h2-console 접속 시 DB 내용 직접 확인 가능
+  h2:
+    console:
+      enabled: true                 # H2 콘솔 활성화
+      path: /h2-console             # 접속 경로
+      settings:
+        web-allow-others: true      # 외부 접속 허용
+
+# ──────────────────────────────────────────
+# 서버 설정
+# ──────────────────────────────────────────
+server:
+  port: 8080   # 서버 포트 (브라우저에서 http://localhost:8080 으로 접속)
+
+# ──────────────────────────────────────────
+# 로그 설정
+# ──────────────────────────────────────────
+logging:
+  level:
+    com.purchase: DEBUG    # 우리 패키지 로그를 DEBUG 레벨로 출력
+    org.hibernate.SQL: DEBUG
